@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:05.000
+Thor2: Force-Aware Humanoid Whole-Body Control from Aligned Motion–Force Priors.
+
+2
+00:00:05.000 --> 00:00:11.800
+Across six real-world tasks, Thor2 performs forceful whole-body manipulation with zero hand force sensors.
+
+3
+00:00:11.800 --> 00:00:19.000
+From 40 kg cart pulling and water-bag carrying, to opening three doors and pulling resistance bands...
+
+4
+00:00:19.000 --> 00:00:25.000
+...every behavior transfers zero-shot from simulation directly onto the 29-DoF Unitree G1 humanoid.
+
+5
+00:00:25.000 --> 00:00:29.950
+How does it work? Thor2 learns bounded feature-space residuals over a frozen motion tracker.
+
+6
+00:00:29.950 --> 00:00:36.000
+A history-based state estimator infers force-aware latents, enabling sensorless hardware deployment.
+
+7
+00:00:36.000 --> 00:00:47.000
+First, our portable suite captures over 5,000 aligned motion–force clips, exceeding 20 hours of interaction.
+
+8
+00:00:47.000 --> 00:00:58.000
+Second, we combine over 13,000 open-source clips (>45 hours) across SEED, AMASS, OMOMO, and LaFAN1.
+
+9
+00:00:58.000 --> 00:01:06.000
+In mjlab, policies train across 64 parallel environments on paired demo forces and random perturbations.
+
+10
+00:01:06.000 --> 00:01:18.000
+Across 16 held-out simulation clips, Thor2 tracks agile and forceful motions under heavy external loads.
+
+11
+00:01:18.000 --> 00:01:27.500
+Thor2 reaches 83.26 FATS (+10.98 over HEFT) and cuts global root drift by over 37%, peaking at 50%–75% mixing.
+
+12
+00:01:27.500 --> 00:01:38.500
+In 40 kg cart pulling and backward wheelchair towing, Thor2 (Ours) pulls smoothly while SONIC stalls.
+
+13
+00:01:38.500 --> 00:01:49.000
+Against resistance bands and a microwave door, Thor2 succeeds cleanly, whereas SONIC is pinned or slips off.
+
+14
+00:01:49.000 --> 00:01:59.500
+On the magnetic fridge door and heavy water-bag carry, both succeed, yet Thor2 maintains steadier balance.
+
+15
+00:01:59.500 --> 00:02:09.000
+On the outward-swinging conference-room door, both Thor2 and SONIC push through smoothly.
+
+16
+00:02:09.000 --> 00:02:19.000
+Beneath closed-loop GR00T and pi-0.5 VLA policies, Thor2 (Ours) pushes heavy carts to the goal while SONIC stalls.
+
+17
+00:02:19.000 --> 00:02:29.000
+In autonomous heavy cart pulling, Thor2 (Ours) delivers reliable Stage-2 execution, boosting success over 3x!
+
+18
+00:02:29.000 --> 00:02:36.500
+Aligned motion–force priors offer a robust, sensorless foundation for forceful humanoid control. Thank you!
