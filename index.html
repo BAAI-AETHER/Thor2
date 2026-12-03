@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f4">
+  <title>Thor2 · Force-Aware Humanoid Whole-Body Control</title>
+  <meta name="description" content="Thor2 learns from human motion and hand forces to control a Unitree G1 under load. Explore the paper, real robot experiments and autonomous cart trials.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Thor2 · Force-Aware Humanoid Whole-Body Control">
+  <meta property="og:description" content="From human motion and hand forces to a humanoid that can pull a 40 kg cart. Paper, methods and experiments from BAAI.">
+  <meta property="og:image" content="https://baai-aether.github.io/Thor2/assets/images/overview.webp">
+  <meta property="og:image:alt" content="The Unitree G1 stepping backward with a loaded cart in the lab.">
+  <meta name="citation_title" content="Thor2: Force-Aware Humanoid Whole-Body Control from Aligned Motion–Force Priors">
+  <meta name="citation_author" content="Gangyang Li">
+  <meta name="citation_author" content="Weitao Zhang">
+  <meta name="citation_author" content="Hongwu Wang">
+  <meta name="citation_author" content="Hongzhe Shi">
+  <meta name="citation_author" content="Chenhao Yu">
+  <meta name="citation_author" content="Zhongyuan Wang">
+  <meta name="citation_author" content="Shaqi Luo">
+  <meta name="citation_date" content="2026">
+  <meta name="citation_pdf_url" content="https://baai-aether.github.io/Thor2/assets/Thor2.pdf">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#overview">Skip to the paper</a>
+  <div class="page">
+    <aside class="rail" aria-label="Project navigation">
+      <div class="rail-inner">
+        <div class="rail-top">
+          <a class="monogram" href="#top" aria-label="Thor2 home">T<i>2</i></a>
+          <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="contents" hidden>Contents <span class="menu-icon" aria-hidden="true"></span></button>
+        </div>
+        <nav id="contents" aria-label="On this page">
+          <p class="rail-heading">Contents</p>
+          <ul>
+            <li><a href="#overview" aria-current="location">Overview</a></li>
+            <li><a href="#abstract">Abstract</a></li>
+            <li><a href="#hardware">Real robot</a></li>
+            <li><a href="#method">Method &amp; data</a></li>
+            <li><a href="#tracking">Tracking results</a></li>
+            <li><a href="#autonomy">Autonomous carts</a></li>
+            <li><a href="#citation">Citation</a></li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <main>
+      <section class="hero" id="overview" aria-labelledby="project-title">
+        <div class="publication"><span>Beijing Academy of Artificial Intelligence</span><span class="year">2026</span></div>
+        <h1 id="project-title">Thor<i>2</i></h1>
+        <p class="subtitle">Force-Aware Humanoid Whole-Body Control from Aligned Motion–Force Priors</p>
+        <p class="authors"><span>Gangyang Li</span>, <span>Weitao Zhang</span>, <span>Hongwu Wang</span>, <span>Hongzhe Shi</span>, <span>Chenhao Yu</span>, <span>Zhongyuan Wang</span>, <span>Shaqi Luo</span><sup><a href="#corresponding" aria-label="Corresponding author">†</a></sup></p>
+        <p class="credit-note" id="corresponding">† Corresponding author</p>
+        <div class="resources">
+          <a class="button primary" href="assets/Thor2.pdf" target="_blank" rel="noopener"><span class="paper-icon" aria-hidden="true"></span> Read paper <span class="format">PDF</span></a>
+          <a class="button secondary" href="#hardware">Real robot experiments</a>
+        </div>
+        <figure class="hero-figure">
+          <video id="overview-film" src="assets/videos/overview.mp4" poster="assets/images/overview.webp"
+                 width="1280" height="720" autoplay muted loop playsinline controls preload="metadata" aria-labelledby="overview-caption">
+            <track kind="captions" srclang="en" label="English" src="assets/overview-en.vtt">
+            <a href="assets/videos/overview.mp4">Play the Thor2 overview film</a>
+          </video>
+          <figcaption id="overview-caption"><strong>Project film.</strong> From recording hand forces to moving a loaded cart on the Unitree G1. English narration and captions. <span class="runtime">2 min 36 s</span></figcaption>
+        </figure>
+      </section>
+
+      <section class="chapter" id="abstract" aria-labelledby="abstract-title">
+        <div class="section-head"><h2 id="abstract-title">Abstract</h2></div>
+        <p class="abstract-lead">Two reaches can look alike. Only one may be pulling against a heavy door.</p>
+        <p class="prose">Thor2 records the forces at a person’s hands alongside their movements. A humanoid learns when to lean, step and brace from those paired demonstrations. On the robot, the controller estimates the effect of a load from its recent observations and runs without hand force sensors.</p>
+        <details class="disclosure">
+          <summary>Read the full abstract</summary>
+          <div class="disclosure-content prose">
+            <p>Humanoid robots performing contact-rich tasks must maintain motion tracking accuracy and whole-body balance under external loads. However, conventional imitation learning relies on kinematic-only demonstrations lacking synchronized forces, whereas heuristic synthetic forces in simulation fail to capture realistic motion–force phase coupling and often degrade unloaded tracking fidelity.</p>
+            <p>We present Thor2, a force-aware whole-body control framework learned from synchronized motion–force demonstrations. Our portable acquisition system integrates VR motion capture with bimanual 3-axis force sensing to record spatiotemporally aligned whole-body poses and hand forces, which undergo dynamics-feasible scaling and are mixed with large-scale open-source motions under random hand perturbations. Through a four-stage progressive training paradigm, Thor2 introduces a bounded feature-space residual branch to mitigate representational interference during load adaptation, paired with a state estimator that implicitly infers force-aware latents from observation history without hand force sensors at deployment.</p>
+            <p>On the Unitree G1, Thor2 preserves unloaded tracking fidelity while raising simulated loaded tracking success to 85.3% (7.2 percentage points above the strongest baseline), and transfers zero-shot from simulation to the real robot for diverse forceful tasks. Beneath high-level vision–language–action (VLA) policies, Thor2 further boosts closed-loop autonomous manipulation success in simulated dynamic cart pushing and pulling by up to 50 percentage points.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="chapter" id="hardware" aria-labelledby="hardware-title">
+        <div class="section-head"><h2 id="hardware-title">Real robot</h2></div>
+        <h3 class="section-title">Pulling a 40 kg cart</h3>
+        <p class="prose">Starting with the same handle grasp, each controller replayed the same backward-pulling motion on the G1. Thor2 completed 14 of 15 trials, the random-force controller completed 9, and SONIC completed 2. A fall, stall or protective stop ended the trial.</p>
+        <div class="film-grid pair">
+          <a class="clip" data-film href="assets/videos/cart-thor2.mp4" data-caption="The G1 steps backward with a 40 kg payload on the cart, following a recorded pulling reference.">
+            <span class="still"><img src="assets/images/cart-thor2.webp" width="640" height="360" loading="lazy" alt=""><span class="play-mark" aria-hidden="true"></span><span class="timecode">0:30</span></span>
+            <span class="clip-title">Thor2 · Cart pull</span>
+          </a>
+          <a class="clip" data-film href="assets/videos/cart-sonic.mp4" data-caption="A trial from the SONIC comparison on the same physical cart and pulling reference.">
+            <span class="still"><img src="assets/images/cart-sonic.webp" width="640" height="360" loading="lazy" alt=""><span class="play-mark" aria-hidden="true"></span><span class="timecode">0:28</span></span>
+            <span class="clip-title">SONIC · Cart pull</span>
+          </a>
+        </div>
+        <h3 class="subhead">Everyday tasks on the G1</h3>
+        <p class="prose">A VR operator supplies the reference motion. The controller coordinates the robot’s arms, torso and steps as the load changes.</p>
+        <div class="film-grid">
+          <a class="clip" data-film href="assets/videos/water-bag.mp4" data-caption="The G1 lifts a water bag and walks with it under VR teleoperation.">
+            <span class="still"><img src="assets/images/water-bag.webp" width="640" height="360" loading="lazy" alt=""><span class="play-mark" aria-hidden="true"></span><span class="timecode">0:32</span></span>
+            <span class="clip-title">Carrying a water bag</span>
+          </a>
+          <a class="clip" data-film href="assets/videos/fridge.mp4" data-caption="The robot pulls the refrigerator door open against its magnetic seal.">
+            <span class="still"><img src="assets/images/fridge.webp" width="640" height="360" loading="lazy" alt=""><span class="play-mark" aria-hidden="true"></span><span class="timecode">0:13</span></span>
+            <span class="clip-title">Opening a refrigerator</span>
+          </a>
+          <a class="clip" data-film href="assets/videos/microwave.mp4" data-caption="The robot grasps the handle and pulls the microwave door open.">
+            <span class="still"><img src="assets/images/microwave.webp" width="640" height="360" loading="lazy" alt=""><span class="play-mark" aria-hidden="true"></span><span class="timecode">0:24</span></span>
+            <span class="clip-title">Opening a microwave</span>
+          </a>
+          <a class="clip" data-film href="assets/videos/conference-door.mp4" data-caption="Whole-body motion carries the robot through the swing of a heavy door.">
+            <span class="still"><img src="assets/images/conference-door.webp" width="640" height="360" loading="lazy" alt=""><span class="play-mark" aria-hidden="true"></span><span class="timecode">0:22</span></span>
+            <span class="clip-title">Opening a conference-room door</span>
+          </a>
+          <a class="clip" data-film href="assets/videos/wheelchair.mp4" data-caption="The robot steps backward while towing a wheelchair.">
+            <span class="still"><img src="assets/images/wheelchair.webp" width="640" height="360" loading="lazy" alt=""><span class="play-mark" aria-hidden="true"></span><span class="timecode">0:22</span></span>
+            <span class="clip-title">Towing a wheelchair</span>
+          </a>
+          <a class="clip" data-film href="assets/videos/resistance-band.mp4" data-caption="The robot braces and pulls against an elastic resistance band in the lab.">
+            <span class="still"><img src="assets/images/resistance-band.webp" width="640" height="360" loading="lazy" alt=""><span class="play-mark" aria-hidden="true"></span><span class="timecode">0:32</span></span>
+            <span class="clip-title">Pulling a resistance band</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="chapter" id="method" aria-labelledby="method-title">
+        <div class="section-head"><h2 id="method-title">Method &amp; data</h2></div>
+        <h3 class="section-title">Measuring the force behind a motion</h3>
+        <p class="prose">The team recorded more than 5,000 paired demonstrations, totaling over 20 hours. To cover a wider range of movements, they also trained on more than 13,000 motion clips from SEED, AMASS, OMOMO and LaFAN1, with simulated perturbations applied to the hands.</p>
+        <div class="method-tabs" role="tablist" aria-label="Method figures" hidden>
+          <button id="pipeline-tab" type="button" role="tab" aria-controls="pipeline-panel" aria-selected="true">Training pipeline</button>
+          <button id="capture-tab" type="button" role="tab" aria-controls="capture-panel" aria-selected="false">Capture setup</button>
+        </div>
+        <div class="method-panel" id="pipeline-panel">
+          <figure>
+            <a class="figure-link diagram" href="assets/images/framework.webp" target="_blank" rel="noopener" aria-label="Open the full-size training pipeline diagram">
+              <img src="assets/images/framework.webp" width="1928" height="861" loading="lazy" alt="Paired demonstrations and open-source motions feed four training stages. A state estimator and student policy run on the robot.">
+            </a>
+            <figcaption><strong>Training pipeline.</strong> The policy first learns unloaded tracking. A bounded residual adapts it to forces. An estimator then learns from observation history, and a final training stage fine-tunes the student policy.</figcaption>
+          </figure>
+        </div>
+        <div class="method-panel" id="capture-panel">
+          <figure>
+            <a class="figure-link diagram capture" href="assets/images/capture.webp" target="_blank" rel="noopener" aria-label="Open the full-size capture setup diagram">
+              <img src="assets/images/capture.webp" width="1250" height="630" loading="lazy" alt="A person wearing VR trackers and holding two force sensors, the acquisition equipment, and the resulting motion with hand-force vectors.">
+            </a>
+            <figcaption><strong>Capture setup.</strong> Wearable VR trackers record whole-body pose while a three-axis sensor in each hand measures the force at the same instant. The two signals stay aligned when the demonstration is retargeted to the G1.</figcaption>
+          </figure>
+        </div>
+        <details class="disclosure">
+          <summary>Watch two recorded motion–force examples</summary>
+          <div class="film-grid pair">
+            <a class="clip" data-film href="assets/videos/demonstration-wipe.mp4" data-caption="Rendered motion–force demonstration from the team’s portable capture system.">
+            <span class="still"><img src="assets/images/demonstration-wipe.webp" width="640" height="480" loading="lazy" alt=""><span class="play-mark" aria-hidden="true"></span><span class="timecode">0:05</span></span>
+            <span class="clip-title">Wiping a table</span>
+          </a>
+          <a class="clip" data-film href="assets/videos/demonstration-lower.mp4" data-caption="A recorded lowering motion visualized together with the measured hand forces.">
+            <span class="still"><img src="assets/images/demonstration-lower.webp" width="640" height="480" loading="lazy" alt=""><span class="play-mark" aria-hidden="true"></span><span class="timecode">0:08</span></span>
+            <span class="clip-title">Lowering a water container</span>
+          </a>
+          </div>
+        </details>
+      </section>
+
+      <section class="chapter" id="tracking" aria-labelledby="tracking-title">
+        <div class="section-head"><h2 id="tracking-title">Tracking results</h2></div>
+        <h3 class="section-title">Following reference motion under load</h3>
+        <p class="prose">On the simulated loaded-tracking benchmark, Thor2 achieved 85.33% tracking success. HEFT, the strongest baseline on this metric, reached 78.14%. Thor2 also reduced global root-position error from 0.518 m to 0.325 m.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Simulation under load · Paper Table II</caption>
+            <thead><tr><th scope="col">Controller</th><th scope="col">Tracking success</th><th scope="col">FATS <span>(0–100)</span></th><th scope="col">Root error <span>(m)</span></th></tr></thead>
+            <tbody>
+              <tr class="ours"><th scope="row">Thor2</th><td>85.33%</td><td>83.26</td><td>0.325</td></tr>
+              <tr><th scope="row">HEFT</th><td>78.14%</td><td>72.28</td><td>0.518</td></tr>
+              <tr><th scope="row">SONIC</th><td>71.86%</td><td>62.65</td><td>0.542</td></tr>
+              <tr><th scope="row">TWIST2</th><td>68.86%</td><td>56.80</td><td>0.713</td></tr>
+              <tr><th scope="row">GMT</th><td>63.77%</td><td>51.38</td><td>0.581</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">FATS is the Force-Aware Tracking Score. Higher scores indicate closer tracking under external loads.</p>
+        <details class="disclosure"><summary>Watch held-out tracking trials</summary>
+          <div class="film-grid pair">
+            <a class="clip" data-film href="assets/videos/tracking-water.mp4" data-caption="Held-out simulation example using a motion from the team’s capture dataset.">
+            <span class="still"><img src="assets/images/tracking-water.webp" width="640" height="360" loading="lazy" alt=""><span class="play-mark" aria-hidden="true"></span><span class="timecode">0:07</span></span>
+            <span class="clip-title">Lifting a water container</span>
+          </a>
+          <a class="clip" data-film href="assets/videos/tracking-wave.mp4" data-caption="Held-out simulation example using a motion from the open-source collection.">
+            <span class="still"><img src="assets/images/tracking-wave.webp" width="640" height="360" loading="lazy" alt=""><span class="play-mark" aria-hidden="true"></span><span class="timecode">0:07</span></span>
+            <span class="clip-title">A one-handed wave</span>
+          </a>
+          </div>
+        </details>
+      </section>
+
+      <section class="chapter" id="autonomy" aria-labelledby="autonomy-title">
+        <div class="section-head"><h2 id="autonomy-title">Autonomous carts</h2></div>
+        <h3 class="section-title">From a handle grasp to a one-metre push</h3>
+        <p class="prose">In Isaac Lab, a high-level vision–language–action policy directs the robot to approach a cart, grasp it with both hands and move it at least one metre within 40 seconds. Each configuration was evaluated over 180 trials. The largest gain came in pushing with GR00T, where task success rose by 50 percentage points.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>End-to-end task success in simulation · Paper Table III</caption>
+            <thead><tr><th scope="col">High-level policy</th><th scope="col">Controller</th><th scope="col">Cart pull</th><th scope="col">Cart push</th></tr></thead>
+            <tbody>
+              <tr class="ours"><th scope="row">GR00T</th><td>Thor2</td><td>81.11%</td><td>73.33%</td></tr>
+              <tr><th scope="row">GR00T</th><td>SONIC</td><td>54.44%</td><td>23.33%</td></tr>
+              <tr class="ours"><th scope="row">π0.5</th><td>Thor2</td><td>62.78%</td><td>47.22%</td></tr>
+              <tr><th scope="row">π0.5</th><td>SONIC</td><td>42.22%</td><td>12.78%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="subhead">Thor2 rollouts</h3>
+        <div class="film-grid pair">
+          <a class="clip" data-film href="assets/videos/groot-pull.mp4" data-caption="Autonomous cart pulling in Isaac Lab. The GR00T policy supplies commands and Thor2 executes them.">
+            <span class="still"><img src="assets/images/groot-pull.webp" width="640" height="360" loading="lazy" alt=""><span class="play-mark" aria-hidden="true"></span><span class="timecode">0:19</span></span>
+            <span class="clip-title">GR00T · Cart pull</span>
+          </a>
+          <a class="clip" data-film href="assets/videos/groot-push.mp4" data-caption="Autonomous cart pushing in Isaac Lab. The GR00T policy supplies commands and Thor2 executes them.">
+            <span class="still"><img src="assets/images/groot-push.webp" width="640" height="360" loading="lazy" alt=""><span class="play-mark" aria-hidden="true"></span><span class="timecode">0:12</span></span>
+            <span class="clip-title">GR00T · Cart push</span>
+          </a>
+          <a class="clip" data-film href="assets/videos/pi-pull.mp4" data-caption="Autonomous cart pulling in Isaac Lab. The π0.5 policy supplies commands and Thor2 executes them.">
+            <span class="still"><img src="assets/images/pi-pull.webp" width="640" height="360" loading="lazy" alt=""><span class="play-mark" aria-hidden="true"></span><span class="timecode">0:13</span></span>
+            <span class="clip-title">π0.5 · Cart pull</span>
+          </a>
+          <a class="clip" data-film href="assets/videos/pi-push.mp4" data-caption="Autonomous cart pushing in Isaac Lab. The π0.5 policy supplies commands and Thor2 executes them.">
+            <span class="still"><img src="assets/images/pi-push.webp" width="640" height="360" loading="lazy" alt=""><span class="play-mark" aria-hidden="true"></span><span class="timecode">0:18</span></span>
+            <span class="clip-title">π0.5 · Cart push</span>
+          </a>
+        </div>
+        <details class="disclosure"><summary>Watch the four SONIC baseline rollouts</summary>
+          <div class="film-grid pair">
+            <a class="clip" data-film href="assets/videos/sonic-groot-pull.mp4" data-caption="Autonomous cart pulling in Isaac Lab. The GR00T policy supplies commands and SONIC executes them.">
+            <span class="still"><img src="assets/images/sonic-groot-pull.webp" width="640" height="360" loading="lazy" alt=""><span class="play-mark" aria-hidden="true"></span><span class="timecode">0:40</span></span>
+            <span class="clip-title">GR00T · Cart pull · SONIC</span>
+          </a>
+          <a class="clip" data-film href="assets/videos/sonic-groot-push.mp4" data-caption="Autonomous cart pushing in Isaac Lab. The GR00T policy supplies commands and SONIC executes them.">
+            <span class="still"><img src="assets/images/sonic-groot-push.webp" width="640" height="360" loading="lazy" alt=""><span class="play-mark" aria-hidden="true"></span><span class="timecode">0:36</span></span>
+            <span class="clip-title">GR00T · Cart push · SONIC</span>
+          </a>
+          <a class="clip" data-film href="assets/videos/sonic-pi-pull.mp4" data-caption="Autonomous cart pulling in Isaac Lab. The π0.5 policy supplies commands and SONIC executes them.">
+            <span class="still"><img src="assets/images/sonic-pi-pull.webp" width="640" height="360" loading="lazy" alt=""><span class="play-mark" aria-hidden="true"></span><span class="timecode">0:40</span></span>
+            <span class="clip-title">π0.5 · Cart pull · SONIC</span>
+          </a>
+          <a class="clip" data-film href="assets/videos/sonic-pi-push.mp4" data-caption="Autonomous cart pushing in Isaac Lab. The π0.5 policy supplies commands and SONIC executes them.">
+            <span class="still"><img src="assets/images/sonic-pi-push.webp" width="640" height="360" loading="lazy" alt=""><span class="play-mark" aria-hidden="true"></span><span class="timecode">0:36</span></span>
+            <span class="clip-title">π0.5 · Cart push · SONIC</span>
+          </a>
+          </div>
+        </details>
+      </section>
+
+      <section class="chapter" id="citation" aria-labelledby="citation-title">
+        <div class="section-head"><h2 id="citation-title">Citation</h2></div>
+        <div class="citation-box">
+          <div class="citation-tools"><span>BibTeX</span><div>
+            <button type="button" id="copy-citation" hidden>Copy</button>
+            <a href="assets/thor2.bib" download>Download .bib</a>
+          </div></div>
+          <pre><code id="bibtex">@misc{li2026thor2,
+  title  = {{Thor2}: Force-Aware Humanoid Whole-Body Control from Aligned Motion–Force Priors},
+  author = {Li, Gangyang and Zhang, Weitao and Wang, Hongwu and Shi, Hongzhe and Yu, Chenhao and Wang, Zhongyuan and Luo, Shaqi},
+  year   = {2026},
+  url    = {https://baai-aether.github.io/Thor2/}
+}</code></pre>
+        </div>
+        <p class="sr-only" id="copy-status" role="status"></p>
+      </section>
+      <footer><span>Thor2 · Beijing Academy of Artificial Intelligence</span><a href="https://dexx-code.github.io/dexx-code/" target="_blank" rel="noopener">Design reference · DEX-X</a></footer>
+    </main>
+  </div>
+
+  <dialog id="film-dialog" aria-labelledby="film-title" aria-describedby="film-caption">
+    <div class="film-heading"><h2 id="film-title"></h2><button type="button" id="close-film" aria-label="Close video" autofocus>×</button></div>
+    <video id="film-player" controls playsinline preload="metadata"></video>
+    <p id="film-caption"></p>
+  </dialog>
+</body>
+</html>
